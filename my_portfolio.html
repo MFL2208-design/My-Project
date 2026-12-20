@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Krishna Gupta | My Portfolio</title>
+
+    <meta name="description"
+        content="Personal portfolio of Krishna Gupta, a software development student learning web development and programming.">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <style>
+
+        /* BASIC SETTINGS */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f2e9;
+            color: #20251f;
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+
+        header {
+            background: #20251f;
+            color: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #e46b48;
+        }
+
+        .navbar {
+            display: flex;
+            gap: 25px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .navbar a:hover {
+            color: #e46b48;
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            color: white;
+            border: none;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        /* HOME SECTION */
+
+        .home {
+            min-height: 550px;
+            padding: 65px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .home-content {
+            flex: 1;
+        }
+
+        .welcome {
+            color: #dc603e;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .home h1 {
+            font-size: 45px;
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .home h1 span {
+            color: #dc603e;
+        }
+
+        .home h3 {
+            font-size: 19px;
+            margin-bottom: 15px;
+        }
+
+        .home-description {
+            max-width: 480px;
+            color: #62665d;
+            font-size: 15px;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            background: #dc603e;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 13px;
+            margin-right: 8px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #20251f;
+            transform: translateY(-3px);
+        }
+
+        .second-btn {
+            background: #20251f;
+        }
+
+        /* PROFILE IMAGE */
+
+        .home-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .home-image img {
+            width: 100%;
+            max-width: 330px;
+            height: 380px;
+            object-fit: cover;
+            border: 7px solid white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+        }
+
+        /* COMMON SECTION */
+
+        section {
+            padding: 65px 8%;
+            scroll-margin-top: 75px;
+        }
+
+        .dark-section {
+            background: #20251f;
+            color: white;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-heading h2 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .section-heading p {
+            font-size: 14px;
+            color: #777b70;
+        }
+
+        .dark-section .section-heading p {
+            color: #d0d0d0;
+        }
+
+        /* ABOUT SECTION */
+
+        .about-card {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            color: #20251f;
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        .about-card h3 {
+            color: #dc603e;
+            margin: 15px 0 8px;
+            font-size: 17px;
+        }
+
+        .about-card h3:first-child {
+            margin-top: 0;
+        }
+
+        .about-card p,
+        .about-card li {
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .about-card ul {
+            padding-left: 22px;
+        }
+
+        /* SKILLS SECTION */
+
+        .skills-container {
+            max-width: 950px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: white;
+            padding: 22px;
+            border-radius: 8px;
+            border-left: 5px solid #dc603e;
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .skill-card h3 {
+            color: #dc603e;
+            margin-bottom: 8px;
+        }
+
+        .skill-card p {
+            color: #555;
+            font-size: 14px;
+        }
+
+        /* PROJECT SECTION */
+
+        .projects-container {
+            max-width: 950px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .project-card {
+            background: white;
+            color: #20251f;
+            padding: 25px;
+            border-radius: 9px;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-number {
+            font-size: 28px;
+            font-weight: bold;
+            color: #dc603e;
+        }
+
+        .project-card h3 {
+            margin: 12px 0;
+            font-size: 18px;
+        }
+
+        .project-card p {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .tags span {
+            display: inline-block;
+            background: #f5f2e9;
+            color: #20251f;
+            padding: 5px 10px;
+            margin: 3px;
+            border-radius: 15px;
+            font-size: 11px;
+        }
+
+        /* CONTACT SECTION */
+
+        .contact-container {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .contact-info {
+            margin-bottom: 25px;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 12px;
+        }
+
+        .contact-info p {
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .contact-form label {
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: 2px solid #dc603e;
+            border-color: #dc603e;
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+        }
+
+        .submit-btn {
+            padding: 13px;
+            background: #dc603e;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #b84c30;
+        }
+
+        #form-result {
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #20251f;
+            color: white;
+            text-align: center;
+            padding: 22px;
+        }
+
+        footer p {
+            font-size: 12px;
+        }
+
+        /* MOBILE RESPONSIVE DESIGN */
+
+        @media (max-width: 768px) {
+
+            header {
+                padding: 15px 6%;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .navbar {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #20251f;
+                flex-direction: column;
+                gap: 0;
+                text-align: center;
+            }
+
+            .navbar.active {
+                display: flex;
+            }
+
+            .navbar a {
+                padding: 13px;
+                border-top: 1px solid #444;
+            }
+
+            .home {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 40px 7%;
+                gap: 25px;
+            }
+
+            .home h1 {
+                font-size: 32px;
+            }
+
+            .home h3 {
+                font-size: 16px;
+            }
+
+            .home-description {
+                font-size: 14px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .home-image img {
+                max-width: 250px;
+                height: 280px;
+            }
+
+            section {
+                padding: 50px 7%;
+            }
+
+            .section-heading h2 {
+                font-size: 27px;
+            }
+
+            .skills-container,
+            .projects-container {
+                grid-template-columns: 1fr;
+            }
+
+            .about-card,
+            .project-card {
+                padding: 20px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <a href="#home" class="logo">
+            KRISHNA<span>.</span>
+        </a>
+
+        <button class="menu-btn"
+            id="menu-btn"
+            aria-label="Open navigation menu"
+            aria-expanded="false">
+            ☰
+        </button>
+
+        <nav class="navbar" id="navbar">
+
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- HOME SECTION -->
+
+    <section class="home" id="home">
+
+        <div class="home-content">
+
+            <p class="welcome">
+                WELCOME TO MY PORTFOLIO
+            </p>
+
+            <h1>
+                Hi, I'm <span>Krishna Gupta</span>
+            </h1>
+
+            <h3>
+                First Year Software Development Student
+            </h3>
+
+            <p class="home-description">
+
+                I am a college student who loves learning
+                about computers, programming and technology.
+
+                I enjoy creating websites and learning new
+                skills step by step.
+
+            </p>
+
+            <a href="#projects" class="btn">
+                My Projects
+            </a>
+
+            <a href="#contact" class="btn second-btn">
+                Contact Me
+            </a>
+
+        </div>
+
+
+        <!-- YOUR IMAGE -->
+
+        <div class="home-image">
+
+            <img
+                src="devel.webp"
+                alt="Portrait of Krishna Gupta">
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+
+    <section class="dark-section" id="about">
+
+        <div class="section-heading">
+
+            <h2>About Me</h2>
+
+            <p>Let me tell you a little about myself.</p>
+
+        </div>
+
+        <div class="about-card">
+
+            <h3>Who Am I?</h3>
+
+            <p>
+                My name is Krishna Gupta. I am a college
+                student interested in computers and
+                technology. I enjoy learning how websites
+                and software are created.
+            </p>
+
+            <h3>My Education</h3>
+
+            <p>
+                I am currently studying in the first year
+                of Software Development. I am learning
+                programming and computer-related subjects.
+            </p>
+
+            <h3>My Interests</h3>
+
+            <ul>
+                <li>Learning new programming languages.</li>
+                <li>Creating websites.</li>
+                <li>Exploring new technology.</li>
+                <li>Learning about computers and software.</li>
+            </ul>
+
+            <h3>My Aim</h3>
+
+            <p>
+                My aim is to become a good software
+                developer. I want to improve my coding
+                skills and create useful projects.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- SKILLS SECTION -->
+
+    <section id="skills">
+
+        <div class="section-heading">
+
+            <h2>My Skills</h2>
+
+            <p>
+                These are some technologies I am learning.
+            </p>
+
+        </div>
+
+        <div class="skills-container">
+
+            <div class="skill-card">
+
+                <h3>HTML5</h3>
+
+                <p>
+                    HTML helps me create the structure
+                    of a website.
+                </p>
+
+            </div>
+
+            <div class="skill-card">
+
+                <h3>CSS3</h3>
+
+                <p>
+                    CSS helps me add colours, designs
+                    and layouts to websites.
+                </p>
+
+            </div>
+
+            <div class="skill-card">
+
+                <h3>JavaScript</h3>
+
+                <p>
+                    JavaScript helps me make websites
+                    interactive.
+                </p>
+
+            </div>
+
+            <div class="skill-card">
+
+                <h3>Python</h3>
+
+                <p>
+                    I am learning Python to understand
+                    programming and create simple programs.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PROJECTS SECTION -->
+
+    <section class="dark-section" id="projects">
+
+        <div class="section-heading">
+
+            <h2>My Projects</h2>
+
+            <p>
+                Some projects I have made while learning coding.
+            </p>
+
+        </div>
+
+        <div class="projects-container">
+
+            <div class="project-card">
+
+                <span class="project-number">01</span>
+
+                <h3>Personal Portfolio Website</h3>
+
+                <p>
+                    My personal website where I share my
+                    introduction, education, skills and projects.
+                </p>
+
+                <div class="tags">
+                    <span>HTML5</span>
+                    <span>CSS3</span>
+                    <span>JavaScript</span>
+                </div>
+
+            </div>
+
+
+            
+
+            <div class="project-card">
+
+                <span class="project-number">02</span>
+
+                <h3>Library Management System</h3>
+
+                <p>
+                    A practice project for managing
+                    books and their issue and return details.
+                </p>
+
+                <div class="tags">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>JavaScript</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT SECTION -->
+
+    <section id="contact">
+
+        <div class="section-heading">
+
+            <h2>Contact Me</h2>
+
+            <p>
+                Have a question? Feel free to send a message.
+            </p>
+
+        </div>
+
+        <div class="contact-container">
+
+            <div class="contact-info">
+
+                <h3>Get In Touch</h3>
+
+                <p>
+                    Name: Krishna Gupta
+                </p>
+
+                <p>
+                    <i class="fa-regular fa-envelope"></i>Email: sample_email@gmail.com
+                </p>
+
+                <p>
+                    <i class="fa-solid fa-phone"></i>Phone: 9967345524
+                </p>
+
+                <p>
+                    <i class="fa-brands fa-instagram"></i>Insta ID: Insta_Official.YT-07
+                </p>
+
+            </div>
+
+
+            <!-- CONTACT FORM -->
+
+            <form class="contact-form" id="contact-form">
+
+                <label for="name">Your Name</label>
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter your name"
+                    minlength="2"
+                    required
+                >
+
+                <label for="email">Your Email</label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="message">Your Message</label>
+
+                <textarea
+                    id="message"
+                    rows="5"
+                    placeholder="Write your message..."
+                    minlength="10"
+                    required
+                ></textarea>
+
+                <button type="submit" class="submit-btn">
+                    Submit Message
+                </button>
+
+                <p id="form-result" aria-live="polite"></p>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 Krishna Gupta. All Rights Reserved.
+        </p>
+
+        <p>
+            Made with HTML, CSS and JavaScript.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // MOBILE MENU
+
+        const menuBtn = document.getElementById("menu-btn");
+
+        const navbar = document.getElementById("navbar");
+
+
+        menuBtn.addEventListener("click", function() {
+
+            navbar.classList.toggle("active");
+
+            const isOpen = navbar.classList.contains("active");
+
+            menuBtn.textContent = isOpen ? "✕" : "☰";
+
+            menuBtn.setAttribute("aria-expanded", isOpen);
+
+        });
+
+
+        // CLOSE MENU AFTER CLICKING A LINK
+
+        const navLinks = document.querySelectorAll(".navbar a");
+
+        navLinks.forEach(function(link) {
+
+            link.addEventListener("click", function() {
+
+                navbar.classList.remove("active");
+
+                menuBtn.textContent = "☰";
+
+                menuBtn.setAttribute("aria-expanded", "false");
+
+            });
+
+        });
+
+
+        // CONTACT FORM VALIDATION
+
+        const contactForm = document.getElementById("contact-form");
+
+        const formResult = document.getElementById("form-result");
+
+
+        contactForm.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+
+            const message = document.getElementById("message").value.trim();
+
+
+            if (name.length < 2) {
+
+                formResult.textContent =
+                    "Please enter a valid name.";
+
+                formResult.style.color = "#dc603e";
+
+                return;
+
+            }
+
+
+            if (message.length < 10) {
+
+                formResult.textContent =
+                    "Please enter at least 10 characters in your message.";
+
+                formResult.style.color = "#dc603e";
+
+                return;
+
+            }
+
+
+            formResult.textContent =
+                "Thank you, " + name +
+                "! Your demo message has been validated successfully.";
+
+            formResult.style.color = "green";
+
+            contactForm.reset();
+
+});
+
+</script>
+
+</body>
+
+</html>
